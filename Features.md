@@ -47,6 +47,43 @@ public class TimeStopAbility : Ability
 }
 ```
 
+# Ability Spells
+**Ability Spells** are an AliLib-integrated version of the `SpellCastCharge` type. Ability spells divide spell responsibilities using modular Abilities and allow extreme third-party modification through the use of ModEvents.
+
+```csharp
+public class TimeStopSpell : AbilitySpell
+{
+    /// <inheritdoc />
+    public override List<Ability> RegisterAbilities()
+    {
+        return new()
+        {
+            new TimeStopAbility(this)
+        };
+    }
+}
+```
+```csharp
+public class TimeStopAbility : Ability
+{
+    /// <inheritdoc/>
+    public TimeStopAbility(AbilitySpell spell) : base(spell) { }
+
+    /// <inheritdoc />
+    public override void Load()
+    {
+        base.Load();
+
+        Spell.OnStartCast += StartCast;
+    }
+
+    public void StartCast()
+    {
+        Debug.Log("TimeStopAbility.StartCast");
+    }
+}
+```
+
 # Easier Addressables
 AliLib provides a new `AddressableAttribute` class that can be added to any static property to automatically turn it into an Addressable Asset that gets asynchronously loaded at ThunderScript load time.
 ```csharp
