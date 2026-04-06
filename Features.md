@@ -1,0 +1,57 @@
+# Exported Strings
+**Exported Strings** is AliLib's solution to the codebase/asset divide. They optionally replace text files such as JSONs that would typically live in your mod folder, making the mod's code the single source of truth for JSONs.
+
+```csharp
+    [ExportedString("Spells/Spell_MySpell.json")]
+    public const string SPELL_MYSPELL = @"
+{
+  ""$type"": ""AliLib.Test.TimeStop.TimeStopSpell, AliLib.Test"",
+  ""id"": ""TimeStop"",
+}
+";
+```
+
+In this example, we export a spell JSON called `Spell_MySpell.json` from inside C#. Exported Strings get exported at compile time.
+
+# ModEvents
+**ModEvents** are an alternative for typical C# delegates. Unlike delegates, they're designed to be incredibly hookable and modular. They can be cancelled and use a 'delegate chain' to drive execution order. For instance, a spell that inherits from `AbilitySpell` has a `OnStartCast` ModEvent that can be cancelled from a third-party mod to overwrite original spell logic with a custom implementation.
+
+```csharp
+public class TimeStopAbility : Ability
+{
+    /// <inheritdoc/>
+    public TimeStopAbility(AbilitySpell spell) : base(spell) { }
+
+    /// <inheritdoc />
+    public override void Load()
+    {
+        base.Load();
+
+        Spell.OnStartCast += StartCast;
+        Spell.OnStartCast += StartCast2;
+    }
+
+    public void StartCast()
+    {
+        Debug.Log("TimeStopAbility.StartCast");
+
+        // Cancel the ModEvent
+        Spell.OnStartCast.Cancelled = true;
+    }
+
+    public void StartCast2()
+    {
+        // Due to the delegate chain order and the previous cancelation, this won't be called
+        Debug.Log("TimeStopAbility.StartCast2");
+    }
+}
+```
+
+# Easier Addressables
+AliLib provides a new `AddressableAttribute` class that can be added to any static property to automatically turn it into an Addressable Asset that gets asynchronously loaded at ThunderScript load time.
+```csharp
+[Addressable("MyAssets.MyAudioClip")]
+public static AudioClip? MyClip { get; set; }
+```
+
+Internally, this reflects into `Catalog.LoadAssetAsync`.
