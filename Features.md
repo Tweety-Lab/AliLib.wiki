@@ -94,7 +94,7 @@ public static AudioClip? MyClip { get; set; }
 Internally, this reflects into `Catalog.LoadAssetAsync`.
 
 # Separate Nomad & PCVR Logic
-Sometimes you may want to lock features behind PCVR due to Nomad limitations. AliLib provides some convenience methods for this through the `Platform` class.
+Sometimes you may want to lock features behind PCVR due to Nomad limitations or vice versa. AliLib provides some convenience methods for this through the `Platform` class.
 ```csharp
 if (Platform.IsNomad)
 {
@@ -106,4 +106,13 @@ if (Platform.IsPCVR)
     Debug.Log("We're on PCVR!");
 }
 ```
- 
+You may also want to lock Mod Options behind PCVR due to Nomad limitations or vice versa. AliLib has the `[ModOptionNomadOnly]` and `[ModOptionPCVROnly]` attributes for this purpose.
+```csharp
+[ModOptionNomadOnly]
+[ModOption]
+public static bool TestNomadOption; // This will only appear on Nomad
+    
+[ModOptionPCVROnly]
+[ModOption]
+public static bool TestPCVROption; // This will only appear on PCVR
+```
