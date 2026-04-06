@@ -83,12 +83,6 @@ public class TimeStopAbility : Ability
     }
 }
 ```
-# Easier Mod Options
-No more `defaultValueIndex = 1` on your Mod Options, AliLib adds support for easily setting your Mod Option defaults like you would any other C# field or property.
-```csharp
-[ModOption]
-public static int TestPCVROption = 5; // This will default to '5'
-```
 
 # Easier Addressables
 AliLib provides a new `AddressableAttribute` class that can be added to any static property to automatically turn it into an Addressable Asset that gets asynchronously loaded at ThunderScript load time.
