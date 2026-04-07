@@ -9,3 +9,21 @@ The `<ModPath>` property tells AliLib where your mod folder is located. It uses 
 ```
 
 `<ModPath>` is a **required** property. Your `.csproj` needs it for AliLib to function.
+
+# `<AliLibLinkage>`
+The `<AliLibLinkage>` property defines how AliLib will link to your mod. There are 3 modes for linking:
+
+## `dynamic` (default)
+In dynamic linkage mode, AliLib will copy `AliLib.Core.dll` to your mod folder.
+
+## `static`
+In static linkage mode, AliLib will build the source code of `AliLib.Core` directly into your mods assembly.
+
+## `none`
+When no linkage mode is active, AliLib won't take any steps to link to the core library. It will assume `AliLib.Core` will be available at runtime.
+
+```xml
+<PropertyGroup>
+	<AliLibLinkage>dynamic</AliLibLinkage>
+</PropertyGroup>
+```
