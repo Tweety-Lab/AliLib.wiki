@@ -16,7 +16,7 @@ The `<AliLibLinkage>` property defines how AliLib will link to your mod. There a
 ## `dynamic` (default)
 In dynamic linkage mode, AliLib will copy `AliLib.Core.dll` to your mod folder.
 
-## `static`
+## `static` (WIP)
 In static linkage mode, AliLib will build the source code of `AliLib.Core` directly into your mods assembly.
 
 ## `none`
