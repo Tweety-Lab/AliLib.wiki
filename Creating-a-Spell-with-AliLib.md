@@ -1,5 +1,7 @@
 This is a tutorial for writing a simple spell using AliLib. This specific tutorial uses Visual Studio 2026 insiders.
 
+**This is not a tutorial intended for people unfamiliar with ThunderRoad or C#!**
+
 ## Setting up AliLib
 Let's start by getting a C# Project with AliLib ready. Step 1 is to create a new C# `Class Library` project.
 
