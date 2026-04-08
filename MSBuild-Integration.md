@@ -20,7 +20,7 @@ In dynamic linkage mode, AliLib will copy `AliLib.Core.dll` to your mod folder.
 In static linkage mode, AliLib will build the source code of `AliLib.Core` directly into your mods assembly.
 
 ## `none`
-When no linkage mode is active, AliLib won't take any steps to link to the core library. It will assume `AliLib.Core` will be available at runtime.
+When no linkage mode is active, AliLib won't take any steps to link to the core library. This is useful if you're modding an existing AliLib mod that already distributes the assemblies and can rely on `AliLib.Core` being available at runtime.
 
 ```xml
 <PropertyGroup>
