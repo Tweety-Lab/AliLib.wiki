@@ -1,4 +1,4 @@
-AliLib ships with an optional **Type-Aware Garbage Collector** internally referred to as `AliGC`. AliGC is a relatively cheap way to ensure Unity Objects created programmatically via a spell (or other supported types) are properly disposed of and do not cause memory leaks.
+AliLib ships with an optional **Type-Aware Garbage Collector** internally referred to as `AliGC`. AliGC is a relatively cheap way to ensure Unity Objects created programmatically via a spell (or other supported types) are properly disposed of and do not cause memory leaks without needing to manually call `Object.Destroy(myObject);`.
 
 # Using AliGC
 ## Smart Objects
