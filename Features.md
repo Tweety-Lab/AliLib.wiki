@@ -2,8 +2,8 @@
 **Exported Strings** is AliLib's solution to the codebase/asset divide. They optionally replace text files such as JSONs that would typically live in your mod folder, making the mod's code the single source of truth for JSONs.
 
 ```csharp
-    [ExportedString("Spells/Spell_MySpell.json")]
-    public const string SPELL_MYSPELL = @"
+[ExportedString("Spells/Spell_MySpell.json")]
+public const string SPELL_MYSPELL = @"
 {
   ""$type"": ""AliLib.Test.TimeStop.TimeStopSpell, AliLib.Test"",
   ""id"": ""TimeStop"",
@@ -48,7 +48,7 @@ public class TimeStopAbility : Ability
 ```
 
 # Garbage Collection
-AliLib ships with an optional **Type-Aware Garbage Collector** internally referred to as `AliGC`. AliGC is a relatively cheap way to ensure Unity Objects created programmatically via a spell (or other supported types) are properly disposed of and do not cause memory leaks without needing to manually call `Object.Destroy(Object);`.
+AliLib ships with an optional **Type-Aware Garbage Collector** internally referred to as `AliGC`. AliGC is a relatively cheap way to ensure Unity Objects created programmatically via a spell (or other supported types) are properly disposed of and do not cause memory leaks without needing to manually call `Object.Destroy(myObject);`.
 ```csharp
 // Smart Objects are a type that registers into the current AliGC context.
 // When a Smart Object is instantiated in an AliGC context it'll automatically be disposed when that context is cleaned up.
