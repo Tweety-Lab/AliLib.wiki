@@ -47,6 +47,15 @@ public class TimeStopAbility : Ability
 }
 ```
 
+# Garbage Collection
+AliLib ships with an optional **Type-Aware Garbage Collector** internally referred to as `AliGC`. AliGC is a relatively cheap way to ensure Unity Objects created programmatically via a spell (or other supported types) are properly disposed of and do not cause memory leaks without needing to manually call `Object.Destroy(Object);`.
+```csharp
+// Smart Objects are a type that registers into the current AliGC context.
+// When a Smart Object is instantiated in an AliGC context it'll automatically be disposed when that context is cleaned up.
+SmartObject<Material> myMat = renderer.material;
+myMat.Object?.SetColor("_Tint", new Color(1.0f, 0.5f, 0.5f));
+```
+
 # Ability Spells
 **Ability Spells** are an AliLib-integrated version of the `SpellCastCharge` type. Ability spells divide spell responsibilities using modular Abilities and allow extreme third-party modification through the use of ModEvents.
 
