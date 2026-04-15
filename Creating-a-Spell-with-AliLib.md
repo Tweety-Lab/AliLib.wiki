@@ -221,9 +221,9 @@ namespace MySpell
         public FlingAbility(AbilitySpell spell) : base(spell) { }
 
         /// <inheritdoc/>
-        public override void Load()
+        public override void Init()
         {
-            base.Load();
+            base.Init();
 
             // Make our "StartCast" method run when the spell starts to be casted
             Spell.OnStartCast += StartCast;
