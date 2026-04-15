@@ -102,6 +102,11 @@ public static AudioClip? MyClip { get; set; }
 
 Internally, this reflects into `Catalog.LoadAssetAsync`.
 
+AliLib also provides an `AddressableLibrary` class that provides an Addressable Cache. This helps with performance and stops all memory leaks from non-disposed addressables piling up.
+```csharp
+AddressableLibrary.LoadCachedAssetAsync<Texture2D>(iconAddress, (text) => matInstance.SetTexture("_Sprite", text));
+```
+
 # Separate Nomad & PCVR Logic
 Sometimes you may want to lock features behind PCVR due to Nomad limitations or vice versa. AliLib provides some convenience methods for this through the `Platform` class.
 ```csharp
