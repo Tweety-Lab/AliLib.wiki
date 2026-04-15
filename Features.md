@@ -23,9 +23,9 @@ public class TimeStopAbility : Ability
     public TimeStopAbility(AbilitySpell spell) : base(spell) { }
 
     /// <inheritdoc />
-    public override void Load()
+    public override void Init()
     {
-        base.Load();
+        base.Init();
 
         Spell.OnStartCast += StartCast;
         Spell.OnStartCast += StartCast2;
@@ -79,9 +79,9 @@ public class TimeStopAbility : Ability
     public TimeStopAbility(AbilitySpell spell) : base(spell) { }
 
     /// <inheritdoc />
-    public override void Load()
+    public override void Init()
     {
-        base.Load();
+        base.Init();
 
         Spell.OnStartCast += StartCast;
     }
